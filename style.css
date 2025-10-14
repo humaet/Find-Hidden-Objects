@@ -1,0 +1,118 @@
+:root{
+  --bg:#f5e9dc;
+  --accent:#e3644a;
+  --panel:#fff;
+  --muted:#666;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Tahoma", sans-serif;
+  background:var(--bg);
+  color:#3a3a3a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+header{
+  text-align:center;
+  padding:18px 12px 6px 12px;
+}
+h1{
+  margin:0;
+  font-size:28px;
+  color:#4a2f2f;
+}
+.subtitle{margin:6px 0 0 0;color:var(--muted)}
+
+main{
+  display:flex;
+  gap:16px;
+  padding:16px;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+/* سایدبار لیست آیتم‌ها */
+#sidebar{
+  width:230px;
+  background:var(--panel);
+  border-radius:10px;
+  padding:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  text-align:right;
+}
+#sidebar h3{margin:0 0 8px 0}
+#item-list{list-style:none;padding:0;margin:0}
+#item-list li{
+  padding:8px 6px;
+  border-radius:6px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+  margin-bottom:6px;
+  background:transparent;
+}
+#item-list li.found{
+  background:linear-gradient(90deg, rgba(200,255,200,0.6), rgba(240,255,240,0.6));
+  color:#225522;
+  font-weight:600;
+}
+.box{display:inline-block;width:24px;text-align:center}
+
+/* ناحیه بازی */
+#game-wrap{
+  max-width:900px;
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#game-area{
+  position:relative;
+  width:560px;
+  max-width:92vw;
+  height:600px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+  background: #eee;
+}
+#game-area img#bg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* hotspot */
+.hotspot{
+  position:absolute;
+  cursor:pointer;
+  /* نامرئی اما در حالت hover نشان بده */
+  outline: 2px solid transparent;
+  transition: outline-color .14s, background-color .14s, transform .08s;
+  background: rgba(255,255,255,0); /* شفاف */
+  border-radius:6px;
+}
+.hotspot:hover{
+  outline-color: rgba(255,255,255,0.6);
+  transform: scale(1.03);
+}
+/* وقتی پیدا شد: نشان سبز کوچک */
+.hotspot.found{
+  background: rgba(0,180,0,0.18);
+  outline-color: rgba(0,180,0,0.5) !important;
+}
+
+/* پیام و امتیاز */
+#score{margin-top:12px;font-weight:600}
+#message{margin-top:10px;color:var(--muted);min-height:1.2em}
+
+/* واکنش پذیر */
+@media (max-width:900px){
+  main{flex-direction:column;align-items:center}
+  #sidebar{width:92%}
+}

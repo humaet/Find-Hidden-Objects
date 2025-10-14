@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>بازی پیدا کردن اشیاء</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>بازی پیدا کردن اشیاء</h1>
+    <p class="subtitle">روی اشیاء مشخص کلیک کن تا پیدا بشن!</p>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <h3>آیتم‌هایی که باید پیدا کنی</h3>
+      <ul id="item-list">
+        <li data-item="briefcase"><span class="box">☐</span> کیف مدارک</li>
+        <li data-item="money"><span class="box">☐</span> پول</li>
+        <li data-item="pen"><span class="box">☐</span> خودکار</li>
+        <li data-item="keys"><span class="box">☐</span> کلید</li>
+        <li data-item="notebook"><span class="box">☐</span> دفتر</li>
+        <li data-item="idphoto"><span class="box">☐</span> عکس شناسایی</li>
+      </ul>
+
+      <div id="score">
+        پیدا شده: <span id="found-count">0</span> / 6
+      </div>
+      <div id="message" aria-live="polite"></div>
+    </aside>
+
+    <section id="game-wrap">
+      <!-- پس‌زمینه تصویر: نام فایل تصویر را در صورت نیاز عوض کنید -->
+      <div id="game-area" aria-label="صفحه بازی">
+        <img id="bg" src="livingroom2.jpg" alt="تصویر اتاق بازی" />
+
+        <!-- hotspotها (مختصات به صورت درصد) -->
+        <!-- کیف مدارک: روی میز کنار تلویزیون -->
+        <div class="hotspot" data-item="briefcase" style="top: 0%; left: 6%; width: 19%; height: 10%;" title="کیف مدارک"></div>
+
+        <!-- پول: روی فرش جلو میز -->
+        <div class="hotspot" data-item="money" style="top: 66%; left: 22%; width: 15%; height: 8%; transform: rotate(16deg);" title="پول"></div>
+
+        <!-- خودکار: روی میز کنار مبل (پشت کتاب) -->
+        <div class="hotspot" data-item="pen" style="top: 89%; left: 63%; width: 16%; height: 3%; transform: rotate(14deg);" title="خودکار"></div>
+
+        <!-- کلید: روی میز پاتختی کنار آباژور -->
+        <div class="hotspot" data-item="keys" style="    top: 63%; left: 9%; width: 13%; height: 6%;" title="کلید"></div>
+
+        <!-- دفتر: داخل قفسه (پایین قفسه سمت راست) -->
+        <div class="hotspot" data-item="notebook" style="top: 51%; left: 6%; width: 15%; height: 5%; transform: rotate(-7deg);" title="دفتر"></div>
+
+        <!-- عکس شناسایی: روی میز جلوی مبل (نزدیک لبه) -->
+        <div class="hotspot" data-item="idphoto" style="    top: 74%; left: 13%; width: 13%; height: 4%; transform: rotate(12deg);" title="عکس شناسایی"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
